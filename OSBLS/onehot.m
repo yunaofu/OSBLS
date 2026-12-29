@@ -1,9 +1,6 @@
-function [ Y_onehot ] = onehot( Y, num_c )
-    num_n = length(Y);
-    Y_onehot = zeros(num_n,num_c);
-    for i=1:num_n  
-        j = Y(i,1);
-        Y_onehot(i,j) = 1;
-    end
+function Y = onehot(labels, numClasses)
+labels = labels(:);
+n = numel(labels);
+Y = zeros(n, numClasses);
+Y(sub2ind(size(Y), (1:n)', labels)) = 1;
 end
-

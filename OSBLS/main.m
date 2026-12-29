@@ -3,34 +3,22 @@ clear; clc;
 data_root = 'data';
 addpath(data_root);
 
-opts.N1 = 11;             
-opts.Ng = 10;             
-opts.N2 = 140;            
-opts.s  = 0.8;            
-opts.c  = 4;              
+opts.N1 = 13;
+opts.Ng = 12;
+opts.N2 = 150;
+opts.s  = 0.8;
+opts.c  = 4;
 opts.maxIter = 30;
 opts.pretreatMode = 4;
-opts.seed = 106;
+opts.seed = 416;
 opts.alphaLib  = 2 .^ -1;
-opts.betaLib   = 2 .^ -3;
-opts.lambdaLib = 2 .^ -1;
-
-% opts.N1 = 13;             
-% opts.Ng = 10;             
-% opts.N2 = 140;            
-% opts.s  = 0.8;            
-% opts.c  = 4;              
-% opts.maxIter = 30;
-% opts.pretreatMode = 1;
-% opts.seed = 129;
-% opts.alphaLib  = 2 .^ 1;
-% opts.betaLib   = 2 .^ -3;
-% opts.lambdaLib = 2 .^ 1;
+opts.betaLib   = 2 .^ -2;
+opts.lambdaLib = 2 .^ 0;
 
 for k = 1
-    files = dir(fullfile(data_root, sprintf('SUB%d*.mat', k)));
+    files = dir(fullfile(data_root, sprintf('SUB%d_*.mat', k)));
     if isempty(files)
-        error('File not found: SUB%d*.mat (directory: %s)', k, data_root);
+        error('File not found: SUB%d_*.mat (directory: %s)', k, data_root);
     end
 
     S   = load(fullfile(files(1).folder, files(1).name));
